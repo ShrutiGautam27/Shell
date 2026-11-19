@@ -1,0 +1,24 @@
+# Exercises every code path once so `make valgrind` can check for leaks.
+echo "valgrind run" 'quoted' \$escaped
+export VG_VAR=value
+echo $VG_VAR ${VG_VAR} "$VG_VAR" $? $NOT_SET
+unset VG_VAR
+cd /tmp && pwd
+cd - > /dev/null
+echo out > /tmp/minishell_vg.txt
+echo more >> /tmp/minishell_vg.txt
+cat < /tmp/minishell_vg.txt | sort | wc -l
+ls /no/such/dir 2> /dev/null || echo "failed as expected"
+ls /no/such/dir > /dev/null 2>&1; echo $?
+echo /tmp/minishell_vg*
+no_such_command_xyz
+false && echo never || echo fallback
+sleep 0.1 &
+jobs
+wait
+history 3
+!!
+| syntax error
+echo "unterminated
+rm -f /tmp/minishell_vg.txt
+exit 0

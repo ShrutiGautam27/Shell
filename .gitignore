@@ -1,0 +1,6 @@
+build/
+minishell
+*.o
+*.dSYM/
+vgcore.*
+.minishell_history
