@@ -2,7 +2,9 @@
 
 A small but complete Unix shell built from scratch with `fork()`, `execvp()`, `waitpid()`, `pipe()`, `dup2()` and POSIX signals. It supports pipes, I/O redirection, background jobs with job control, history, wildcards, environment variables and Tab completion.
 
-![language](https://img.shields.io/badge/language-C11-blue) ![platform](https://img.shields.io/badge/platform-Linux%20%7C%20WSL-lightgrey) ![license](https://img.shields.io/badge/license-MIT-green)
+![language](https://img.shields.io/badge/language-C11-blue) ![platform](https://img.shields.io/badge/platform-Linux%20%7C%20WSL-lightgrey) ![license](https://img.shields.io/badge/license-MIT-green) ![tests](https://img.shields.io/badge/tests-53%2F53%20passing-brightgreen) ![valgrind](https://img.shields.io/badge/valgrind-0%20leaks-brightgreen)
+
+**Tested with 53 integration tests · Valgrind clean (0 leaks, 0 errors)**
 
 ```text
 minishell:~/projects$ ls src | grep '\.c$' | wc -l
@@ -129,6 +131,8 @@ make test
 ```
 
 The test script feeds commands to the shell and checks stdout, stderr and the exit code. It covers quoting, variables, built-ins, every redirection, pipes, `&&`/`||`, wildcards, error messages, background jobs, `-c` mode and script mode.
+
+**Results:** `Passed: 53   Failed: 0`. Interactive behaviour (Ctrl+C, Ctrl+Z with `jobs`/`fg`, Tab completion, arrow-key history) was checked by hand.
 
 Memory is checked with Valgrind:
 
